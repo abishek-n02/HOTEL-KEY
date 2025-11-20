@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/reports.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <nav class="nav-bar">
+        <h1>Restaurant Billing System</h1>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Billing</a>
+            <a href="menu-management.html" class="nav-link">Menu Management</a>
+            <a href="reports.html" class="nav-link active">Reports</a>
+            <div class="user-info">
+                <span id="user-name" class="user-name"></span>
+                <button id="logout-btn" class="logout-btn" onclick="Auth.logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="reports-container">
+            <div class="reports-header">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="daily">Daily</button>
+                    <button class="filter-btn" data-filter="weekly">Weekly</button>
+                    <button class="filter-btn" data-filter="monthly">Monthly</button>
+                    <button class="filter-btn" data-filter="yearly">Yearly</button>
+                </div>
+                <div class="export-buttons">
+                    <button id="export-pdf-btn" class="export-btn">
+                        <i class="fas fa-file-pdf"></i> Export PDF
+                    </button>
+                    <button id="export-excel-btn" class="export-btn">
+                        <i class="fas fa-file-excel"></i> Export Excel
+                    </button>
+                    <button id="reset-orders-btn" class="export-btn reset-btn">
+                        <i class="fas fa-redo"></i> Reset All
+                    </button>
+                </div>
+            </div>
+
+            <div id="report-content">
+                <!-- Report content will be loaded here -->
+            </div>
+
+            <!-- Delete Selected Orders Section -->
+            <div id="delete-section" class="delete-section" style="display: none;">
+                <div class="delete-controls">
+                    <button id="delete-selected-btn" class="delete-btn">
+                        <i class="fas fa-trash"></i> Delete Selected
+                    </button>
+                    <button id="cancel-delete-btn" class="cancel-delete-btn">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Check authentication on page load
+        if (!Auth.requireAuth()) {
+            // Redirect will happen in auth.js
+        } else {
+            // Display user info
+            const userName = document.getElementById('user-name');
+            if (userName) {
+                userName.textContent = Auth.getUserDisplayName();
+            }
+        }
+    </script>
+</body>
+</html>
+

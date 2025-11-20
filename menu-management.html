@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="nav-bar">
+        <h1>Restaurant Billing System</h1>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Billing</a>
+            <a href="menu-management.html" class="nav-link active">Menu Management</a>
+            <a href="reports.html" class="nav-link">Reports</a>
+            <div class="user-info">
+                <span id="user-name" class="user-name"></span>
+                <button id="logout-btn" class="logout-btn" onclick="Auth.logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="menu-management-header">
+            <h2 style="color: #667eea; font-size: 28px;">Menu Management</h2>
+            <button id="add-item-btn">
+                <i class="fas fa-plus"></i> Add New Item
+            </button>
+        </div>
+
+        <!-- Add/Edit Form -->
+        <div id="item-form">
+            <h3 id="form-title" style="margin-bottom: 20px; color: #667eea;">Add New Menu Item</h3>
+            <div class="form-group">
+                <label for="item-name">Item Name</label>
+                <input type="text" id="item-name" placeholder="Enter item name" required>
+            </div>
+            <div class="form-group">
+                <label for="item-price">Price (₹)</label>
+                <input type="number" id="item-price" placeholder="Enter price" min="0" step="0.01" required>
+            </div>
+            <div class="form-buttons">
+                <button id="save-item-btn" class="form-btn">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button id="cancel-edit-btn" class="form-btn">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Items Display -->
+        <div id="menu-items-container">
+            <!-- Menu items will be loaded here -->
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Check authentication on page load
+        if (!Auth.requireAuth()) {
+            // Redirect will happen in auth.js
+        } else {
+            // Display user info
+            const userName = document.getElementById('user-name');
+            if (userName) {
+                userName.textContent = Auth.getUserDisplayName();
+            }
+        }
+    </script>
+</body>
+</html>
+

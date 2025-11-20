@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Billing - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="nav-bar">
+        <h1>Restaurant Billing System</h1>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">Billing</a>
+            <a href="menu-management.html" class="nav-link">Menu Management</a>
+            <a href="reports.html" class="nav-link">Reports</a>
+            <div class="user-info">
+                <span id="user-name" class="user-name"></span>
+                <button id="logout-btn" class="logout-btn" onclick="Auth.logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="billing-layout">
+            <!-- Menu Section -->
+            <div class="menu-section">
+                <h2>Menu</h2>
+                <div id="menu-grid" class="menu-grid">
+                    <!-- Menu items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Cart Section -->
+            <div class="cart-section">
+                <h2>Cart</h2>
+                <div id="cart-items">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                
+                <div class="cart-total-section">
+                    <div class="cart-total">
+                        <span class="cart-total-label">Total:</span>
+                        <span id="cart-total">₹0.00</span>
+                    </div>
+                    
+                    <div class="payment-buttons">
+                        <button id="upi-payment-btn" class="payment-btn">
+                            <i class="fas fa-qrcode"></i> Pay Now (UPI)
+                        </button>
+                        <button id="cash-payment-btn" class="payment-btn">
+                            <i class="fas fa-money-bill-wave"></i> Cash Payment
+                        </button>
+                    </div>
+                    
+                    <button id="clear-cart-btn">
+                        <i class="fas fa-trash"></i> Clear Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPI QR Code Modal -->
+    <div id="qr-modal">
+        <div class="qr-modal-content">
+            <button id="close-qr-modal" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>Scan QR Code to Pay</h3>
+            <img id="upi-qr-image" src="images/upi-qr.png" alt="UPI QR Code">
+            <p style="margin: 15px 0; color: #666;">Scan the QR code with your UPI app to complete payment</p>
+            <button id="change-qr-btn" class="change-qr-btn">
+                <i class="fas fa-edit"></i> Change QR Code
+            </button>
+            <button class="confirm-payment-btn" onclick="confirmUpiPayment()">
+                <i class="fas fa-check"></i> Confirm Payment
+            </button>
+            
+            <!-- QR Code Change Form -->
+            <div id="qr-change-form" class="qr-change-form">
+                <h4>Change UPI QR Code</h4>
+                <input type="file" id="qr-file-input" accept="image/*" style="display: none;">
+                <label for="qr-file-input" class="file-upload-label">
+                    <i class="fas fa-upload"></i> Choose Image
+                </label>
+                <img id="qr-preview" class="qr-preview" alt="QR Code Preview" style="display: none;">
+                <div class="qr-form-buttons">
+                    <button id="save-qr-btn" class="form-btn">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button id="cancel-qr-change-btn" class="form-btn cancel-btn">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Check authentication on page load
+        if (!Auth.requireAuth()) {
+            // Redirect will happen in auth.js
+        } else {
+            // Display user info
+            const userName = document.getElementById('user-name');
+            if (userName) {
+                userName.textContent = Auth.getUserDisplayName();
+            }
+        }
+    </script>
+</body>
+</html>
+
